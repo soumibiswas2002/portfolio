@@ -4,39 +4,46 @@ export default {
   theme: {
     extend: {
       colors: {
-        ivory: '#F6F1E7',
-        paper: '#FBF8F2',
+        cream: '#F4F0E6',
+        paper: '#FBF9F3',
+        mist: '#E3E9E1',
+        line: '#DDD7C8',
         ink: {
-          DEFAULT: '#1D2433',
-          soft: '#4A5163',
-          muted: '#7A7F8C',
+          DEFAULT: '#1A2420',
+          soft: '#46524C',
+          muted: '#5E6A63',
         },
-        line: '#E3DACA',
-        burnt: {
-          DEFAULT: '#C4531F',
-          dark: '#A3421A',
-          tint: '#F4E2D6',
+        evergreen: {
+          950: '#0B231D',
+          900: '#0F2E26',
+          800: '#153D33',
+          700: '#1E4D40',
+          600: '#2C6352',
         },
-        sage: {
-          DEFAULT: '#7F9A7A',
-          tint: '#E4EBDF',
+        brass: {
+          DEFAULT: '#C9A24B',
+          light: '#E2C47A',
+          dark: '#7D5F1C',
+          tint: '#F3EAD3',
         },
-        peri: {
-          DEFAULT: '#8E99D6',
-          tint: '#E5E8F6',
-        },
+        clay: { DEFAULT: '#C26A50', dark: '#A04F37', tint: '#F3E1D9' },
+        moss: { DEFAULT: '#6F8F6A', dark: '#4A6746', tint: '#E3EBDF' },
+        sky: { DEFAULT: '#7FA0B3', dark: '#45687C', tint: '#E2EBF0' },
       },
       fontFamily: {
-        display: ['Fraunces', 'Georgia', 'serif'],
-        sans: ['Manrope', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        sans: ['Figtree', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        serif: ['Newsreader', 'Georgia', 'serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        hand: ['Caveat', '"Segoe Print"', 'cursive'],
       },
       maxWidth: {
         page: '78rem',
       },
       boxShadow: {
-        card: '0 1px 0 rgba(29,36,51,0.04), 0 12px 32px -18px rgba(29,36,51,0.22)',
-        lift: '0 1px 0 rgba(29,36,51,0.05), 0 24px 48px -24px rgba(29,36,51,0.3)',
+        card: '0 1px 0 rgba(26,36,32,0.04), 0 14px 36px -20px rgba(26,36,32,0.28)',
+        lift: '0 1px 0 rgba(26,36,32,0.05), 0 26px 50px -24px rgba(26,36,32,0.35)',
+        stack: '0 -18px 40px -24px rgba(15,46,38,0.35)',
       },
     },
   },

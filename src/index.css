@@ -16,18 +16,18 @@
   }
 
   body {
-    @apply bg-ivory font-sans text-ink antialiased;
+    @apply bg-cream font-sans text-ink antialiased;
     overflow-x: hidden;
   }
 
   ::selection {
-    @apply bg-burnt text-paper;
+    @apply bg-brass text-evergreen-950;
   }
 
   :focus-visible {
-    outline: 2px solid #c4531f;
+    outline: 2px solid #c9a24b;
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 }
 
@@ -37,7 +37,7 @@
   }
 
   .label {
-    @apply font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ink-muted;
+    @apply font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-ink-muted;
   }
 
   .btn {
@@ -45,31 +45,32 @@
   }
 
   .btn-primary {
-    @apply btn bg-ink text-paper hover:bg-burnt;
+    @apply btn bg-evergreen-900 text-cream hover:bg-evergreen-700;
+  }
+
+  .btn-brass {
+    @apply btn bg-brass text-evergreen-950 hover:bg-brass-light;
   }
 
   .btn-ghost {
     @apply btn border border-ink/20 text-ink hover:border-ink hover:bg-paper;
   }
 
+  .btn-ghost-dark {
+    @apply btn border border-cream/25 text-cream hover:border-brass hover:text-brass-light;
+  }
+
   .tag {
     @apply inline-flex items-center rounded-full border border-line bg-paper px-2.5 py-1 font-mono text-[0.6875rem] text-ink-soft;
   }
 
-  .link-underline {
-    @apply underline decoration-ink/20 decoration-1 underline-offset-4 transition hover:decoration-burnt;
-  }
-
-  /* Faint engineering-paper grid used behind diagrams */
-  .grid-paper {
-    background-image:
-      linear-gradient(rgba(29, 36, 51, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(29, 36, 51, 0.05) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
-
   .dot-paper {
-    background-image: radial-gradient(rgba(29, 36, 51, 0.14) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(26, 36, 32, 0.14) 1px, transparent 1px);
     background-size: 18px 18px;
+  }
+
+  .dot-dark {
+    background-image: radial-gradient(rgba(244, 240, 230, 0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
 }

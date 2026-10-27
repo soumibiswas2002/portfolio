@@ -10,7 +10,8 @@
  * links:   leave any link as null and its button is not rendered.
  *          Only add URLs that really exist.
  * preview: built-in illustration ('intellitest' | 'iot' | 'erp' | 'benchmarker').
- * accent:  'burnt' | 'sage' | 'peri'
+ * accent:  'brass' | 'sky' | 'clay' | 'moss' (also the colour of this project's key in the hero)
+ * trustedWith / stakes: what the team handed you, and why it mattered.
  */
 
 export const projects = [
@@ -20,7 +21,10 @@ export const projects = [
     title: 'IntelliTest',
     category: 'AI-powered examination platform',
     domain: 'EdTech',
-    accent: 'burnt',
+    accent: 'brass',
+    trustedWith: 'Exam marks & student results',
+    stakes:
+      "A wrong mark is a wrong grade on a real student's record, so every AI suggestion passes through faculty review.",
     preview: 'intellitest',
     image: null,
     imageAlt: 'IntelliTest examination dashboard',
@@ -51,7 +55,10 @@ export const projects = [
     title: 'IoT Truck Management System',
     category: 'Real-time monitoring',
     domain: 'Industrial IoT',
-    accent: 'sage',
+    accent: 'sky',
+    trustedWith: 'Live collision alerts',
+    stakes:
+      'Operators act on what the dashboard shows. A stale or missed alert on a busy road section is a safety problem, not a UI bug.',
     preview: 'iot',
     image: null,
     imageAlt: 'IoT truck monitoring dashboard with road sections and live events',
@@ -79,7 +86,10 @@ export const projects = [
     title: 'Institutional ERP Platform',
     category: 'Enterprise software',
     domain: 'ERP',
-    accent: 'peri',
+    accent: 'clay',
+    trustedWith: 'Institutional records & access',
+    stakes:
+      'HR, accounts and examination data belong to real staff and students. Each role must see exactly what it should, and nothing more.',
     preview: 'erp',
     image: null,
     imageAlt: 'Institutional ERP dashboard with sidebar modules and a data table',
@@ -107,7 +117,10 @@ export const projects = [
     title: 'Benchmarker',
     category: 'Cross-platform mobile app',
     domain: 'Assessments',
-    accent: 'burnt',
+    accent: 'moss',
+    trustedWith: "The app's architecture",
+    stakes:
+      'Every later feature is built on the structure laid down first. Getting it wrong would slow down everyone who builds on it.',
     preview: 'benchmarker',
     image: null,
     imageAlt: 'Benchmarker mobile screens: a test question and an analytics view',

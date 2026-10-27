@@ -1,47 +1,26 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDownToLine, Menu, X } from 'lucide-react';
+import { ArrowDownToLine, KeyRound, Menu, X } from 'lucide-react';
 import { profile } from '../data/profile.js';
+import { SECTIONS } from '../lib/sections.js';
 
-export const NAV_ITEMS = [
-  { id: 'home', label: 'Home' },
-  { id: 'work', label: 'Work' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' },
-];
+const NAV = SECTIONS.filter((s) => s.id !== 'home');
 
-function useActiveSection(ids) {
-  const [active, setActive] = useState(ids[0]);
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id));
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    );
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
-  }, [ids]);
-  return active;
-}
-
-const ids = NAV_ITEMS.map((item) => item.id);
-
-export default function Navbar() {
-  const active = useActiveSection(ids);
+export default function Navbar({ active }) {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [onHero, setOnHero] = useState(true);
 
+  // Transparent with light text while over the dark hero, solid cream after.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const hero = document.getElementById('home');
+    const onScroll = () => setOnHero(window.scrollY < (hero?.offsetHeight ?? 600) - 64);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -56,40 +35,39 @@ export default function Navbar() {
     };
   }, [open]);
 
-  const [first, ...rest] = profile.name.split(' ');
+  const dark = onHero && !open;
 
   return (
     <header
       className={`sticky top-0 z-40 transition-colors duration-300 ${
-        scrolled || open ? 'border-b border-line bg-ivory/90 backdrop-blur-md' : 'border-b border-transparent'
+        dark ? 'border-b border-transparent bg-evergreen-900 text-cream' : 'border-b border-line bg-cream/90 text-ink backdrop-blur-md'
       }`}
     >
       <nav aria-label="Primary" className="page-x flex h-16 items-center justify-between gap-6">
-        <a href="#home" className="group flex items-baseline gap-2" aria-label={`${profile.name}, back to top`}>
-          <span className="font-display text-xl font-medium tracking-tight">
-            {first} <span className="italic font-light">{rest.join(' ')}</span>
+        <a href="#home" className="group flex items-center gap-2.5" aria-label={`${profile.name}, back to top`}>
+          <span className={`grid h-8 w-8 place-items-center rounded-full transition-colors ${dark ? 'bg-brass text-evergreen-950' : 'bg-evergreen-900 text-brass-light'}`}>
+            <KeyRound size={15} aria-hidden="true" className="transition-transform duration-500 group-hover:rotate-[20deg]" />
           </span>
-          <span className="h-1.5 w-1.5 rounded-full bg-burnt transition-transform group-hover:scale-150" />
+          <span className="font-display text-lg font-bold tracking-tight">{profile.name}</span>
         </a>
 
         <ul className="hidden items-center gap-1 lg:flex">
-          {NAV_ITEMS.map((item, i) => {
+          {NAV.map((item) => {
             const isActive = active === item.id;
             return (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`relative flex items-baseline gap-1.5 rounded-full px-3 py-2 text-sm transition ${
-                    isActive ? 'text-ink' : 'text-ink-soft hover:text-ink'
+                  className={`relative rounded-full px-3 py-2 text-sm font-medium transition ${
+                    dark ? 'text-cream/70 hover:text-cream' : isActive ? 'text-evergreen-900' : 'text-ink-soft hover:text-ink'
                   }`}
                 >
-                  <span className="font-mono text-[0.625rem] text-ink-muted">0{i + 1}</span>
                   {item.label}
                   {isActive && (
                     <motion.span
-                      layoutId="nav-underline"
-                      className="absolute inset-x-3 -bottom-0.5 h-px bg-burnt"
+                      layoutId="nav-dot"
+                      className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-brass"
                       transition={{ type: 'spring', stiffness: 400, damping: 35 }}
                     />
                   )}
@@ -101,14 +79,14 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2">
           {profile.links.resume && (
-            <a href={profile.links.resume} download className="btn-primary hidden !py-2 sm:inline-flex">
+            <a href={profile.links.resume} download className={`${dark ? 'btn-brass' : 'btn-primary'} hidden !py-2 sm:inline-flex`}>
               <ArrowDownToLine size={15} aria-hidden="true" />
               Résumé
             </a>
           )}
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center rounded-full border border-ink/15 lg:hidden"
+            className={`grid h-10 w-10 place-items-center rounded-full border lg:hidden ${dark ? 'border-cream/25' : 'border-ink/15'}`}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -130,15 +108,15 @@ export default function Navbar() {
             className="overflow-hidden border-t border-line lg:hidden"
           >
             <ul className="page-x py-4">
-              {NAV_ITEMS.map((item, i) => (
+              {NAV.map((item, i) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
                     onClick={() => setOpen(false)}
                     aria-current={active === item.id ? 'location' : undefined}
-                    className="flex items-baseline gap-4 border-b border-line py-3 font-display text-2xl font-light last:border-0"
+                    className="flex items-baseline gap-4 border-b border-line py-3 font-display text-2xl font-bold tracking-tight text-evergreen-900"
                   >
-                    <span className="font-mono text-xs text-burnt">0{i + 1}</span>
+                    <span className="font-mono text-xs font-normal text-brass-dark">0{i + 1}</span>
                     {item.label}
                   </a>
                 </li>

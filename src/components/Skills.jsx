@@ -1,6 +1,6 @@
 import { skillGroups } from '../data/skills.js';
 import { projects } from '../data/projects.js';
-import SectionHeading from './SectionHeading.jsx';
+import SectionHeading, { Accent } from './SectionHeading.jsx';
 import Reveal from './Reveal.jsx';
 
 // Project numbers whose stack lists this skill, e.g. "React.js" → ['01', '02', '03'].
@@ -9,41 +9,46 @@ const usedIn = (skill) =>
 
 export default function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="border-y border-line bg-paper">
+    <section id="skills" aria-labelledby="skills-title" className="bg-paper">
       <div className="page-x py-20 lg:py-28">
         <SectionHeading
           id="skills-title"
-          index="02"
-          label="Engineering toolkit"
+          kicker="03 · Toolkit"
           title={
             <>
-              Tools on the <em className="italic">workbench</em>
+              Tools I can be <Accent>relied on</Accent> for
             </>
           }
-          aside="Grouped by where they show up in my work. Small numbers mark the projects above that used them."
+          intro="No percentage bars. Skills with a small number were used in that project above, so you can check them against the work."
         />
 
-        <div className="divide-y divide-line border-y border-line">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group, gi) => (
-            <Reveal key={group.id} delay={gi * 0.05} className="grid gap-4 py-7 md:grid-cols-12 md:gap-8">
-              <div className="flex items-baseline gap-3 md:col-span-4">
-                <span className="font-mono text-xs text-burnt">S.{String(gi + 1).padStart(2, '0')}</span>
-                <div>
-                  <h3 className="font-display text-2xl font-normal leading-tight">{group.label}</h3>
-                  <p className="mt-1 text-sm text-ink-muted">{group.note}</p>
-                </div>
+            <Reveal
+              key={group.id}
+              delay={gi * 0.05}
+              className={`flex flex-col rounded-[1.5rem] border border-line p-6 transition-shadow hover:shadow-card ${
+                gi === 0 ? 'bg-evergreen-900 text-cream lg:col-span-2' : 'bg-cream'
+              }`}
+            >
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className={`font-display text-2xl font-bold tracking-tight ${gi === 0 ? 'text-cream' : 'text-evergreen-900'}`}>{group.label}</h3>
+                <span className={`font-mono text-xs ${gi === 0 ? 'text-brass' : 'text-brass-dark'}`}>{String(gi + 1).padStart(2, '0')}</span>
               </div>
-              <ul className="flex flex-wrap content-start gap-2 md:col-span-8">
+              <p className={`mt-1 text-sm ${gi === 0 ? 'text-cream/65' : 'text-ink-muted'}`}>{group.note}</p>
+              <ul className="mt-5 flex flex-wrap gap-2">
                 {group.items.map((skill) => {
                   const refs = usedIn(skill);
                   return (
                     <li
                       key={skill}
-                      className="group/skill inline-flex items-center gap-2 rounded-full border border-ink/15 bg-ivory px-3.5 py-1.5 text-sm transition hover:border-ink hover:bg-ink hover:text-paper"
+                      className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm ${
+                        gi === 0 ? 'bg-evergreen-800 text-cream' : 'border border-ink/10 bg-paper text-ink'
+                      }`}
                     >
                       {skill}
                       {refs.length > 0 && (
-                        <span className="font-mono text-[0.625rem] text-burnt transition group-hover/skill:text-burnt-tint">
+                        <span className={`font-mono text-[0.625rem] ${gi === 0 ? 'text-brass-light' : 'text-brass-dark'}`}>
                           <span className="sr-only">used in projects </span>
                           {refs.join(' ')}
                         </span>

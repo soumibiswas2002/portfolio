@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Check, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, KeyRound, X } from 'lucide-react';
 import ProjectPreview from './ProjectPreview.jsx';
 import ProjectLinks from './ProjectLinks.jsx';
 import { accentOf } from './accents.js';
@@ -68,7 +68,7 @@ export default function ProjectCaseStudy({ project, onClose, onPrev, onNext }) {
   return (
     <div className="fixed inset-0 z-50" onKeyDown={onKeyDown}>
       <motion.div
-        className="absolute inset-0 bg-ink/40 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-evergreen-950/55 backdrop-blur-[2px]"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -85,12 +85,14 @@ export default function ProjectCaseStudy({ project, onClose, onPrev, onNext }) {
         animate={{ x: 0 }}
         exit={{ x: '100%' }}
         transition={{ duration: 0.55, ease: EASE }}
-        className="absolute inset-y-0 right-0 w-full max-w-3xl overflow-y-auto overscroll-contain bg-ivory shadow-2xl"
+        className="absolute inset-y-0 right-0 w-full max-w-3xl overflow-y-auto overscroll-contain bg-cream shadow-2xl"
       >
-        {/* Sticky header */}
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-line bg-ivory/95 px-5 py-3 backdrop-blur sm:px-10">
-          <p className="label truncate">
-            <span className={accent.text}>Case study {project.number}</span> / {project.domain}
+        <div className={`sticky top-0 z-10 flex items-center justify-between gap-4 px-5 py-3 sm:px-10 ${accent.tint}`}>
+          <p className="flex min-w-0 items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-ink">
+            <KeyRound size={14} aria-hidden="true" className="shrink-0" />
+            <span className="truncate">
+              File {project.number} · {project.domain}
+            </span>
           </p>
           <div className="flex items-center gap-1">
             <button type="button" onClick={onPrev} aria-label="Previous project" className="grid h-9 w-9 place-items-center rounded-full transition hover:bg-paper">
@@ -104,7 +106,7 @@ export default function ProjectCaseStudy({ project, onClose, onPrev, onNext }) {
               type="button"
               onClick={onClose}
               aria-label="Close case study"
-              className="ml-2 grid h-9 w-9 place-items-center rounded-full bg-ink text-paper transition hover:bg-burnt"
+              className="ml-2 grid h-9 w-9 place-items-center rounded-full bg-evergreen-900 text-cream transition hover:bg-evergreen-700"
             >
               <X size={16} aria-hidden="true" />
             </button>
@@ -113,11 +115,8 @@ export default function ProjectCaseStudy({ project, onClose, onPrev, onNext }) {
 
         <motion.article key={project.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }} className="px-5 pb-16 pt-8 sm:px-10">
           <motion.header variants={block} initial="hidden" animate="show" custom={0}>
-            <div className="flex items-baseline gap-4">
-              <span className={`font-display text-6xl font-light leading-none ${accent.text}`}>{project.number}</span>
-              <span className="label">{project.category}</span>
-            </div>
-            <h2 id={titleId} className="mt-4 font-display text-4xl font-light leading-tight tracking-tight sm:text-5xl">
+            <p className="label">{project.category}</p>
+            <h2 id={titleId} className="mt-2 font-display text-4xl font-bold leading-tight tracking-[-0.03em] text-evergreen-900 sm:text-5xl">
               {project.title}
             </h2>
             <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">{project.summary}</p>
@@ -127,16 +126,21 @@ export default function ProjectCaseStudy({ project, onClose, onPrev, onNext }) {
             <ProjectPreview project={project} />
           </motion.div>
 
+          <motion.div variants={block} initial="hidden" animate="show" custom={2} className="mt-8 rounded-2xl bg-evergreen-900 p-5 text-cream sm:p-6">
+            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-brass">Trusted with · {project.trustedWith}</p>
+            <p className="mt-2 font-serif text-xl italic leading-snug">{project.stakes}</p>
+          </motion.div>
+
           <div className="mt-10 grid gap-8 sm:grid-cols-2">
-            <Block i={2} label="01 · Problem">
+            <Block i={3} label="01 · Problem">
               <p className="leading-relaxed">{project.problem}</p>
             </Block>
-            <Block i={3} label="02 · Solution">
+            <Block i={4} label="02 · Solution">
               <p className="leading-relaxed">{project.solution}</p>
             </Block>
           </div>
 
-          <Block i={4} label="03 · Key features" className="mt-10">
+          <Block i={5} label="03 · Key features" className="mt-10">
             <ul className="grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
               {project.features.map((f) => (
                 <li key={f} className="flex gap-2.5 text-sm leading-relaxed">
@@ -147,8 +151,8 @@ export default function ProjectCaseStudy({ project, onClose, onPrev, onNext }) {
             </ul>
           </Block>
 
-          <Block i={5} label="04 · Architecture overview" className="mt-10">
-            <ol className="grid-paper flex flex-wrap items-center gap-y-3 rounded-xl border border-line p-4">
+          <Block i={6} label="04 · Architecture overview" className="mt-10">
+            <ol className="dot-paper flex flex-wrap items-center gap-y-3 rounded-xl border border-line p-4">
               {project.architecture.map((layer, i) => (
                 <li key={layer} className="flex items-center">
                   {i > 0 && (
@@ -158,7 +162,7 @@ export default function ProjectCaseStudy({ project, onClose, onPrev, onNext }) {
                     </span>
                   )}
                   <span className="rounded-lg border border-ink/15 bg-paper px-3 py-1.5 text-sm">
-                    <span className="mr-1.5 font-mono text-[0.625rem] text-burnt">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="mr-1.5 font-mono text-[0.625rem] text-brass-dark">{String(i + 1).padStart(2, '0')}</span>
                     {layer}
                   </span>
                 </li>
@@ -167,11 +171,11 @@ export default function ProjectCaseStudy({ project, onClose, onPrev, onNext }) {
           </Block>
 
           <div className="mt-10 grid gap-8 sm:grid-cols-2">
-            <Block i={6} label="05 · My contribution">
+            <Block i={7} label="05 · My contribution">
               <p className="text-sm text-ink-muted">{project.role}</p>
               <p className="mt-1 leading-relaxed">{project.contribution}</p>
             </Block>
-            <Block i={7} label="06 · Technology stack">
+            <Block i={8} label="06 · Technology stack">
               <ul className="flex flex-wrap gap-1.5">
                 {project.stack.map((t) => (
                   <li key={t} className="tag">

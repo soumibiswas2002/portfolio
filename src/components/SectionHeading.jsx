@@ -1,19 +1,25 @@
 import Reveal from './Reveal.jsx';
 
-/** Editorial section header: "§ 02 — Work" label, big serif title, optional aside. */
-export default function SectionHeading({ index, label, title, aside, id }) {
+/** Section header: small numbered kicker, large display title, optional intro. */
+export default function SectionHeading({ id, kicker, title, intro, tone = 'light', className = '' }) {
+  const dark = tone === 'dark';
   return (
-    <Reveal className="mb-12 grid gap-6 border-t border-ink/15 pt-6 md:mb-16 md:grid-cols-12">
-      <p className="label md:col-span-3">
-        <span className="text-burnt">§ {index}</span> — {label}
-      </p>
+    <Reveal className={`mb-12 max-w-3xl md:mb-16 ${className}`}>
+      <p className={`font-mono text-xs uppercase tracking-[0.14em] ${dark ? 'text-brass' : 'text-brass-dark'}`}>{kicker}</p>
       <h2
         id={id}
-        className="font-display text-4xl font-light leading-[1.05] tracking-tight text-ink sm:text-5xl md:col-span-6 lg:text-6xl"
+        className={`mt-4 font-display text-4xl font-bold leading-[1.02] tracking-[-0.03em] sm:text-5xl lg:text-6xl ${dark ? 'text-cream' : 'text-evergreen-900'}`}
       >
         {title}
       </h2>
-      {aside && <p className="max-w-xs text-sm leading-relaxed text-ink-soft md:col-span-3 md:justify-self-end">{aside}</p>}
+      {intro && <p className={`mt-5 max-w-2xl text-lg leading-relaxed ${dark ? 'text-cream/70' : 'text-ink-soft'}`}>{intro}</p>}
     </Reveal>
+  );
+}
+
+/** Italic serif accent used inside display headings. */
+export function Accent({ children, tone = 'light' }) {
+  return (
+    <em className={`font-serif font-normal italic tracking-normal ${tone === 'dark' ? 'text-brass-light' : 'text-brass-dark'}`}>{children}</em>
   );
 }

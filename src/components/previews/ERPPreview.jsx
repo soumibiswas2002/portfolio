@@ -7,16 +7,16 @@ const ROWS = [
   ['COE-0087', 'Result moderation', 'COE', 'In review'],
   ['EMP-0139', 'Onboarding', 'HR', 'Approved'],
 ];
-const STATUS = { Pending: 'bg-burnt-tint text-burnt', Approved: 'bg-sage-tint text-ink', 'In review': 'bg-peri-tint text-ink' };
+const STATUS = { Pending: 'bg-clay-tint text-clay', Approved: 'bg-moss-tint text-ink', 'In review': 'bg-sky-tint text-ink' };
 
 export default function ERPPreview() {
   return (
-    <div className="h-full bg-peri-tint p-7">
+    <div className="h-full bg-clay-tint p-7">
       <Chrome path="erp / hr / requests">
         <div className="grid h-full grid-cols-[122px_1fr]">
           <aside className="bg-ink p-3 text-white">
-            <p className="font-display text-[15px]">
-              Campus<span className="italic text-peri">ERP</span>
+            <p className="font-serif text-[15px]">
+              Campus<span className="italic text-sky">ERP</span>
             </p>
             <ul className="mt-4 space-y-1">
               {MODULES.map((m) => (
@@ -31,14 +31,14 @@ export default function ERPPreview() {
           <section className="p-4">
             <div className="grid grid-cols-3 gap-2">
               {[
-                ['Open requests', '24', 'bg-burnt'],
-                ['Approved today', '9', 'bg-sage'],
-                ['Departments', '6', 'bg-peri'],
+                ['Open requests', '24', 'bg-clay'],
+                ['Approved today', '9', 'bg-moss'],
+                ['Departments', '6', 'bg-sky'],
               ].map(([k, v, c]) => (
                 <div key={k} className="rounded-lg border border-ink/10 p-2.5">
                   <span className={`block h-1 w-6 rounded ${c}`} />
                   <p className="mt-2 font-mono text-[8px] uppercase text-ink-muted">{k}</p>
-                  <p className="font-display text-[20px] leading-tight">{v}</p>
+                  <p className="font-serif text-[20px] leading-tight">{v}</p>
                 </div>
               ))}
             </div>

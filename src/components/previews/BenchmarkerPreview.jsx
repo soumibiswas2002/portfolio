@@ -17,14 +17,14 @@ const SCORES = [
 
 export default function BenchmarkerPreview() {
   return (
-    <div className="dot-paper relative flex h-full items-center justify-center gap-10 bg-burnt-tint">
+    <div className="dot-paper relative flex h-full items-center justify-center gap-10 bg-moss-tint">
       <Phone className="-rotate-3">
         <div className="flex items-center justify-between">
           <p className="font-mono text-[8px] uppercase text-ink-muted">Q 07 / 20</p>
-          <p className="rounded-full bg-burnt px-2 py-0.5 font-mono text-[8px] text-white">08:42</p>
+          <p className="rounded-full bg-clay px-2 py-0.5 font-mono text-[8px] text-white">08:42</p>
         </div>
         <div className="mt-2 h-1 rounded bg-ink/10">
-          <div className="h-1 w-[35%] rounded bg-burnt" />
+          <div className="h-1 w-[35%] rounded bg-clay" />
         </div>
         <p className="mt-3 text-[10.5px] font-semibold leading-snug">
           A and B finish a job in 12 days, B alone in 20. How long would A take alone?
@@ -41,8 +41,8 @@ export default function BenchmarkerPreview() {
 
       <Phone className="translate-y-4 rotate-2">
         <p className="font-mono text-[8px] uppercase text-ink-muted">admin · analytics</p>
-        <p className="mt-1 font-display text-[16px] leading-tight">
-          Batch <span className="italic text-burnt">B-12</span>
+        <p className="mt-1 font-serif text-[16px] leading-tight">
+          Batch <span className="italic text-clay">B-12</span>
         </p>
         <ul className="mt-3 space-y-2.5">
           {SCORES.map(([k, v]) => (
@@ -52,13 +52,13 @@ export default function BenchmarkerPreview() {
                 <span className="font-mono text-ink-muted">{v}</span>
               </div>
               <div className="mt-1 h-1.5 rounded bg-ink/10">
-                <div className="h-1.5 rounded bg-sage" style={{ width: `${v}%` }} />
+                <div className="h-1.5 rounded bg-moss" style={{ width: `${v}%` }} />
               </div>
             </li>
           ))}
         </ul>
-        <div className="mt-3 rounded-lg border border-dashed border-burnt/50 p-2">
-          <p className="font-mono text-[8px] uppercase text-burnt">AI generate</p>
+        <div className="mt-3 rounded-lg border border-dashed border-clay/50 p-2">
+          <p className="font-mono text-[8px] uppercase text-clay">AI generate</p>
           <p className="text-[9.5px]">20 questions · aptitude · medium</p>
         </div>
       </Phone>
