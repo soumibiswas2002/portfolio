@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 
+// color: the accent each section is identified by (see components/accents.js).
 export const SECTIONS = [
-  { id: 'home', label: 'Home' },
-  { id: 'work', label: 'Work' },
-  { id: 'check', label: 'Reference check' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'home', label: 'Home', color: 'brass' },
+  { id: 'work', label: 'Work', color: 'brass' },
+  { id: 'check', label: 'Q&A', color: 'sky' },
+  { id: 'skills', label: 'Skills', color: 'teal' },
+  { id: 'experience', label: 'Experience', color: 'teal' },
+  { id: 'about', label: 'About', color: 'clay' },
+  { id: 'contact', label: 'Contact', color: 'brass' },
 ];
 
 const ids = SECTIONS.map((s) => s.id);

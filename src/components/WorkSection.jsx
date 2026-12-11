@@ -1,23 +1,24 @@
 import { projects } from '../data/projects.js';
 import SectionHeading, { Accent } from './SectionHeading.jsx';
-import ProjectDossier from './ProjectDossier.jsx';
+import ProjectCard, { ProjectIndex } from './ProjectCard.jsx';
 
 export default function WorkSection({ onOpenProject }) {
   return (
     <section id="work" aria-labelledby="work-title" className="page-x py-20 lg:py-28">
       <SectionHeading
-        id="work-title"
-        kicker="01 · The work"
+        section="work"
+        kicker="The work"
         title={
           <>
-            What teams <Accent>trusted</Accent> me with
+            Featured <Accent>projects</Accent>
           </>
         }
-        intro="Trust isn't something I can claim on a website. It's what people hand you. These are four systems I was handed, why they mattered, and what I did with them."
+        intro="Six products across IoT, enterprise, EdTech and mobile: the problem, what I built and the stack behind it."
       />
-      <div>
+      <ProjectIndex projects={projects} />
+      <div className="space-y-8 lg:space-y-10">
         {projects.map((project, i) => (
-          <ProjectDossier key={project.id} project={project} index={i} onOpen={onOpenProject} />
+          <ProjectCard key={project.id} project={project} index={i} onOpen={onOpenProject} />
         ))}
       </div>
     </section>

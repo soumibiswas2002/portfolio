@@ -4,12 +4,16 @@ import IntelliTestPreview from './previews/IntelliTestPreview.jsx';
 import IoTPreview from './previews/IoTPreview.jsx';
 import ERPPreview from './previews/ERPPreview.jsx';
 import BenchmarkerPreview from './previews/BenchmarkerPreview.jsx';
+import GurujiPreview from './previews/GurujiPreview.jsx';
+import IQACPreview from './previews/IQACPreview.jsx';
 
 const ILLUSTRATIONS = {
   intellitest: IntelliTestPreview,
   iot: IoTPreview,
   erp: ERPPreview,
   benchmarker: BenchmarkerPreview,
+  iqac: IQACPreview,
+  guruji: GurujiPreview,
 };
 
 /**

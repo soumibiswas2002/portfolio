@@ -13,8 +13,8 @@ export function getSocials() {
 export const externalProps = (href) => (href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {});
 
 const TONES = {
-  light: 'border-ink/15 text-ink-soft hover:border-evergreen-700 hover:text-evergreen-700',
-  dark: 'border-cream/20 text-cream/75 hover:border-brass hover:text-brass-light',
+  light: 'border-ink/15 text-ink-soft hover:border-ink/40 hover:text-ink',
+  dark: 'border-white/15 text-cream/75 hover:border-white/40 hover:bg-white/5 hover:text-cream',
 };
 
 export default function SocialLinks({ tone = 'light', className = '' }) {

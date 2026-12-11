@@ -20,7 +20,7 @@ export default function ProjectLinks({ links = {}, title, className = '' }) {
             target="_blank"
             rel="noreferrer"
             aria-label={`${label} for ${title} (opens in a new tab)`}
-            className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 px-3 py-1.5 text-xs font-semibold transition hover:border-evergreen-700 hover:text-evergreen-700"
+            className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 px-3 py-1.5 text-xs font-semibold transition hover:border-ink/40 hover:text-ink"
           >
             <Icon size={13} aria-hidden="true" />
             {label}

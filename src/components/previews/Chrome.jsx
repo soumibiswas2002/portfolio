@@ -8,7 +8,7 @@ export default function Chrome({ path, children, className = '' }) {
           <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
           <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
         </span>
-        <span className="rounded-md bg-ivory px-2 py-0.5 font-mono text-[10px] text-ink-muted">{path}</span>
+        <span className="rounded-md bg-cream px-2 py-0.5 font-mono text-[10px] text-ink-muted">{path}</span>
       </div>
       <div className="min-h-0 flex-1">{children}</div>
     </div>

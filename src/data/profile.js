@@ -8,20 +8,20 @@ export const profile = {
   firstName: 'Soumi',
   initials: 'SB',
   role: 'Software Development Engineer',
-  experienceYears: '2+', // TODO: keep this accurate as time passes
+  experienceYears: '2.8+', // keep this accurate as time passes
   location: 'Kolkata, India',
 
-  headline: "Trusted with the parts that can't go wrong.",
+  headline: 'Building clean, scalable web and mobile apps.',
   // Words from the headline set in the accent italic style.
-  headlineAccent: "can't go wrong",
+  headlineAccent: 'web and mobile apps',
   intro:
-    "I'm Soumi, a software engineer building interactive web apps, cross-platform mobile apps, real-time dashboards and AI-powered products. Teams hand me systems that people depend on, and I look after each one as if my name is on it.",
-  highlights: ['React.js', 'React Native', 'JavaScript', 'Real-time systems', 'AI-powered applications'],
+    "I'm Soumi, a Software Development Engineer with 2.8+ years of experience building enterprise web applications, cross-platform mobile apps, real-time dashboards and AI-powered products with React, React Native and Node.js.",
+  highlights: ['React.js', 'React Native', 'Node.js', 'Real-time systems', 'AI-powered applications'],
 
-  email: 'your.email@example.com', // TODO: your email address
+  email: 'soumiisnoone@gmail.com',
   links: {
-    linkedin: 'https://www.linkedin.com/in/your-profile', // TODO
-    github: 'https://github.com/your-username', // TODO
+    linkedin: 'https://www.linkedin.com/in/soumi-biswas2002',
+    github: 'https://github.com/soumibiswas2002',
     // Put your résumé at /public/resume.pdf (a placeholder is there now),
     // or set this to null to hide every résumé button.
     resume: '/resume.pdf',
@@ -30,7 +30,7 @@ export const profile = {
   about: {
     paragraphs: [
       "I'm a software developer who enjoys turning complex requirements into intuitive, usable products. My experience spans enterprise dashboards, real-time systems, examination platforms, and cross-platform mobile applications.",
-      "People describe me as loyal and dependable, and I'd like that to be something you can check rather than take on faith. So this site leads with the work: what I was handed, and what I did with it.",
+      "I care about clean structure, clear interfaces and code the next developer can pick up easily. This site focuses on the work itself: the problem, my role and the result.",
     ],
     enjoys: [
       'Data-rich interfaces',
@@ -38,8 +38,10 @@ export const profile = {
       'Cross-platform applications',
       'Scalable and maintainable frontend architecture',
     ],
-    // Optional portrait: import photo from '../assets/me.jpg' and set `photo: photo`.
-    photo: null,
+    // YOUR PHOTO (About section): save it as public/photo.png, then change this
+    // line to  photo: '/photo.png',  (portrait, about 4:5, at least 640×800 px).
+    // Leave it null to show the initials card instead.
+    photo: '/photo.png',
     // Off the clock. icon: 'family' | 'learning' | 'swimming' | 'gardening'
     hobbies: [
       {
@@ -66,7 +68,7 @@ export const profile = {
   },
 
   contact: {
-    headline: 'Looking for someone you can count on?',
-    text: "I'm open to discussing software engineering opportunities, interesting products, and challenging projects. I reply to every message.", // TODO: keep only what you can promise
+    headline: "Let's build something together.",
+    text: "I'm open to software engineering opportunities, interesting products and challenging projects.",
   },
 };

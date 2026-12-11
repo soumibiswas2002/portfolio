@@ -13,10 +13,10 @@
 export const referenceChecks = [
   {
     id: 'realtime',
-    question: 'Can I trust you with live, safety-related data?',
-    short: 'Live, safety-related data',
+    question: 'Have you worked with live, real-time data?',
+    short: 'Real-time data',
     answer:
-      "Yes. I've built dashboards where the screen is the operator's only view of the road, so freshness and clarity come first.",
+      "Yes. I've built dashboards that show live sensor data and alerts to operators, where freshness and clarity come first.",
     proof: [
       { text: 'Dashboard interfaces for live truck, sensor and road-section monitoring.', project: 'iot-truck' },
       { text: 'Collision alerts visualised as they happen over WebSocket, Socket.io and MQTT.', project: 'iot-truck' },
@@ -24,33 +24,37 @@ export const referenceChecks = [
   },
   {
     id: 'records',
-    question: 'Can I trust you with sensitive records?',
-    short: 'Sensitive records',
+    question: 'Have you handled sensitive data and access control?',
+    short: 'Data & access control',
     answer:
       'Yes. The systems I work on hold staff, accounts and examination data, so access rules are part of the design from the start.',
     proof: [
       { text: 'Role-based access control and auth flows across HR, Accounts and COE modules.', project: 'erp' },
-      { text: 'Separate student, faculty, admin and superadmin portals for exam data.', project: 'intellitest' },
+      { text: 'Moderators see only the campus departments the superadmin assigns them.', project: 'iqac' },
+      { text: "A separate portal for each faculty member to check papers and enter students' marks.", project: 'intellitest' },
     ],
   },
   {
     id: 'ai',
-    question: 'Can I trust you with AI that affects people?',
-    short: 'AI that affects people',
+    question: 'Have you built AI-powered features?',
+    short: 'AI-powered features',
     answer:
-      'Yes, with a human in the loop. AI can suggest a mark or a question set, but a person reviews it before it counts.',
+      'Yes, with a human in the loop. AI suggests a mark or a question set, and a person reviews it before it counts.',
     proof: [
-      { text: 'AI-assisted answer evaluation with faculty review and mark overrides.', project: 'intellitest' },
+      { text: 'AI checks answer sheets and flags unclear answers for faculty review; edits are labelled "Faculty edited".', project: 'intellitest' },
       { text: 'AI-generated aptitude assessments managed by admins.', project: 'benchmarker' },
+      { text: 'An AI tutor that gives step-by-step hints instead of direct answers.', project: 'ai-guruji' },
     ],
   },
   {
     id: 'ownership',
-    question: 'Can I trust you to own something from the ground up?',
-    short: 'Ownership from day one',
-    answer: "Yes. I've been handed the structure of an app, not just a ticket inside it.",
+    question: 'Can you build an app from the ground up?',
+    short: 'Building from scratch',
+    answer: 'Yes. I set up the structure of the Benchmarker app, not just individual features.',
     proof: [
       { text: 'Architected the application structure and core mobile experience.', project: 'benchmarker' },
+      { text: 'Built the IQAC Progress Portal end to end, frontend and backend.', project: 'iqac' },
+      { text: 'Built the AI Guruji study app end to end.', project: 'ai-guruji' },
     ],
   },
   {
@@ -65,12 +69,12 @@ export const referenceChecks = [
   },
   {
     id: 'stay',
-    question: 'Will you stay and grow with the team?',
-    short: 'Staying power',
+    question: 'How have you grown in your roles?',
+    short: 'Career growth',
     answer:
-      'That is how I like to work. I go deep with a team and its systems, and take on more as trust builds. My track record shows it.',
+      'Steadily. I go deep with a team and its systems, and take on more responsibility over time.',
     proof: [
-      { text: 'Nearly two years at IEMA R&D, across IoT, EdTech and web projects.' },
+      { text: 'Over two years at IEMA R&D, from intern to developer, across IoT, EdTech and web projects.' },
       { text: 'Moved straight into a broader role with ERP and mobile ownership, with no gap in between.' },
     ],
   },
@@ -78,9 +82,9 @@ export const referenceChecks = [
 
 export const principles = [
   {
-    title: 'I stay.',
-    text: "I'd rather go deep with one team than skim across many. Context compounds, and so does trust.",
-    practice: 'Continuous industry experience since September 2024.',
+    title: 'I go deep.',
+    text: "I'd rather understand one system properly than skim across many. Context makes for better software.",
+    practice: 'Continuous industry experience since March 2024.',
   },
   {
     title: 'I say what I will do, then do it.',
@@ -88,9 +92,9 @@ export const principles = [
     practice: 'Ask the people I have worked with. Contact details are available on request.',
   },
   {
-    title: 'I protect what I am handed.',
-    text: "Other people's data, access and code deserve more care than my own.",
-    practice: 'Role-based access in the ERP; faculty review on every AI mark in IntelliTest.',
+    title: 'I take care with data.',
+    text: "Other people's data, access and code deserve extra care.",
+    practice: 'Role-based access in the ERP; faculty can review and edit any AI mark in AI Copy Correction.',
   },
   {
     title: 'I say "I don\'t know yet."',

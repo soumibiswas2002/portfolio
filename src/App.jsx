@@ -13,10 +13,12 @@ import About from './components/About.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
 import ProjectCaseStudy from './components/ProjectCaseStudy.jsx';
+import CursorDot from './components/CursorDot.jsx';
+import Intro from './components/Intro.jsx';
 
 export default function App() {
   const active = useActiveSection();
-  // Case study can be opened from the key ring, the work cards or the reference check.
+  // Case study can be opened from the hero deck, the work cards or the reference check.
   const [openId, setOpenId] = useState(null);
   // Reference-check picks are shared with the contact form.
   const [checks, setChecks] = useState([]);
@@ -28,7 +30,8 @@ export default function App() {
   return (
     // reducedMotion="user": transform animations are skipped when the OS asks for reduced motion.
     <MotionConfig reducedMotion="user">
-      <a href="#work" className="sr-only z-50 rounded-full bg-brass px-4 py-2 text-evergreen-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+      <Intro>
+      <a href="#work" className="sr-only z-50 rounded-full bg-brass px-4 py-2 text-night-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         Skip to work
       </a>
       <Navbar active={active} />
@@ -43,6 +46,7 @@ export default function App() {
         <Contact checks={checks} />
       </main>
       <Footer />
+      <CursorDot />
 
       <AnimatePresence>
         {openIndex !== -1 && (
@@ -55,6 +59,7 @@ export default function App() {
           />
         )}
       </AnimatePresence>
+      </Intro>
     </MotionConfig>
   );
 }
