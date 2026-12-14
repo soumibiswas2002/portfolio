@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDownRight, ArrowDownToLine, Briefcase } from 'lucide-react';
 import { profile } from '../data/profile.js';
 import { projects } from '../data/projects.js';
@@ -9,6 +10,7 @@ import ProjectShowcase from './ProjectShowcase.jsx';
 import Backdrop, { Glow } from './Backdrop.jsx';
 import LiveDot from './LiveDot.jsx';
 import { useIntroReady } from './Intro.jsx';
+import { DAWN_SKY, Horizon, Stars, Sun } from './Sky.jsx';
 import { accent, rotate } from './accents.js';
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -38,7 +40,7 @@ function Stat({ value, label, color, delay, className = '' }) {
   const a = accent(color);
   const ready = useIntroReady();
   return (
-    <motion.div {...rise(delay, ready)} className={`relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-5 ${className}`}>
+    <motion.div {...rise(delay, ready)} className={`relative overflow-hidden rounded-2xl border border-white/10 bg-night-950/45 p-5 ${className}`}>
       <Glow color={color} strength="50" className="-right-12 -top-12 h-36 w-36" />
       <dt className="text-sm text-cream/60">{label}</dt>
       <dd className={`mt-2 font-display text-3xl font-semibold tracking-tight sm:text-[2.1rem] ${a.light}`}>{value}</dd>
@@ -50,16 +52,25 @@ export default function Hero({ onOpenProject }) {
   const career = careerSummary(experience);
   const current = experience.find((r) => !r.to);
   const ready = useIntroReady();
+  // Dawn: the sun keeps climbing as you scroll the hero away.
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const sunY = useTransform(scrollYProgress, [0, 1], [0, -160]);
 
   return (
-    <section id="home" aria-labelledby="hero-title" className="relative overflow-hidden bg-night-900 text-cream">
+    <section ref={ref} id="home" aria-labelledby="hero-title" className="relative overflow-hidden text-cream" style={{ background: DAWN_SKY }}>
       <Backdrop focus="30% 20%">
-        <Glow color="teal" strength="45" drift className="-left-48 -top-48 h-[38rem] w-[38rem]" />
-        <Glow color="sky" strength="40" drift delay="-6s" className="right-[-14rem] top-16 h-[34rem] w-[34rem]" />
-        <Glow color="brass" strength="25" drift delay="-12s" className="bottom-[-16rem] left-1/3 h-[32rem] w-[32rem]" />
+        {/* the last stars of the night, fading toward the horizon */}
+        <Stars count={50} className="bottom-1/2 opacity-60 [mask-image:linear-gradient(black,transparent)]" />
+        <Glow color="teal" strength="40" drift className="-left-48 -top-48 h-[38rem] w-[38rem]" />
+        <div className="absolute inset-x-0 bottom-0 h-[60%]" style={{ background: 'radial-gradient(ellipse 55% 60% at 50% 100%, rgba(242,201,96,.45), rgba(236,106,76,.2) 45%, transparent 75%)' }} />
+        <motion.div style={{ y: sunY, x: '-50%' }} className="absolute bottom-[-5.5rem] left-1/2 h-48 w-48 sm:h-60 sm:w-60">
+          <Sun className="inset-0" />
+        </motion.div>
+        <Horizon />
       </Backdrop>
 
-      <div className="page-x relative pb-12 pt-28 sm:pt-32 lg:pb-16">
+      <div className="page-x relative pb-36 pt-28 sm:pt-32 lg:pb-44">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <motion.p
@@ -136,7 +147,7 @@ export default function Hero({ onOpenProject }) {
             className="col-span-2 lg:col-span-1"
           />
           {current && (
-            <motion.div {...rise(0.54, ready)} className="col-span-2 flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 lg:col-span-1">
+            <motion.div {...rise(0.54, ready)} className="col-span-2 flex items-center gap-4 rounded-2xl border border-white/10 bg-night-950/45 p-5 lg:col-span-1">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-teal/20 text-teal-light">
                 <Briefcase size={19} aria-hidden="true" />
               </span>

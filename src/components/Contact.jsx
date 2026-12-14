@@ -6,6 +6,7 @@ import { externalProps, getSocials } from './SocialLinks.jsx';
 import Reveal from './Reveal.jsx';
 import { Kicker } from './SectionHeading.jsx';
 import Backdrop, { Glow } from './Backdrop.jsx';
+import { Moon, Stars } from './Sky.jsx';
 import { accent, rotate } from './accents.js';
 
 const field =
@@ -78,10 +79,14 @@ function MailForm({ checks }) {
 
 export default function Contact({ checks }) {
   return (
+    // Night in the day cycle: the last light of the sunset above, then stars and a moon.
     <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-night-900 text-cream">
       <Backdrop focus="20% 100%">
+        <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-[#5A3B2E]/70 to-transparent" />
+        <Stars count={70} className="opacity-80" />
+        <Moon className="right-[6%] top-8 h-12 w-12 lg:left-[47%] lg:right-auto lg:top-16 lg:h-16 lg:w-16" />
         <Glow color="teal" className="-bottom-24 -left-32 h-[28rem] w-[28rem]" />
-        <Glow color="brass" className="-right-32 -top-32 h-[32rem] w-[32rem]" />
+        <Glow color="sky" strength="30" className="-right-32 -top-10 h-[32rem] w-[32rem]" />
       </Backdrop>
       <div className="page-x relative grid gap-14 py-20 lg:grid-cols-12 lg:py-28">
         <Reveal className="lg:col-span-6">

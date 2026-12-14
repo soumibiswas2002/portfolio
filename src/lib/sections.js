@@ -4,10 +4,10 @@ import { useEffect, useState } from 'react';
 export const SECTIONS = [
   { id: 'home', label: 'Home', color: 'brass' },
   { id: 'work', label: 'Work', color: 'brass' },
-  { id: 'check', label: 'Q&A', color: 'sky' },
   { id: 'skills', label: 'Skills', color: 'teal' },
   { id: 'experience', label: 'Experience', color: 'teal' },
   { id: 'about', label: 'About', color: 'clay' },
+  { id: 'check', label: 'Q&A', color: 'sky' },
   { id: 'contact', label: 'Contact', color: 'brass' },
 ];
 
