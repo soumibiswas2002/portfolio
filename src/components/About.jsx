@@ -37,7 +37,8 @@ export default function About() {
   const [lead, ...rest] = about.paragraphs;
 
   return (
-    <section id="about" aria-labelledby="about-title" className="bg-paper">
+    // Golden hour in the day cycle: the page warms as the sun gets low.
+    <section id="about" aria-labelledby="about-title" className="bg-gradient-to-b from-paper via-[#FCF4E4] to-brass-tint">
       <div className="page-x py-20 lg:py-28">
         <SectionHeading
           section="about"

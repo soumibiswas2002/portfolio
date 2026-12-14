@@ -115,3 +115,16 @@
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
+
+/* Star twinkle; each star sets its resting opacity in --o. */
+.twinkle {
+  opacity: var(--o, 0.8);
+  animation: twinkle 5s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: var(--o, 0.8); }
+  50% { opacity: calc(var(--o, 0.8) * 0.25); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .twinkle { animation: none; }
+}

@@ -57,7 +57,8 @@ export default function ReferenceCheck({ selected, onToggle, onClear, onOpenProj
   };
 
   return (
-    <section id="check" aria-labelledby="check-title" className="border-y border-line bg-paper">
+    // Sunset in the day cycle, just before the night of the contact section.
+    <section id="check" aria-labelledby="check-title" className="bg-gradient-to-b from-brass-tint via-[#FCEADF] to-clay-tint">
       <div className="page-x py-20 lg:py-28">
         <SectionHeading
           section="check"

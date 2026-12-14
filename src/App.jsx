@@ -15,6 +15,7 @@ import Footer from './components/Footer.jsx';
 import ProjectCaseStudy from './components/ProjectCaseStudy.jsx';
 import CursorDot from './components/CursorDot.jsx';
 import Intro from './components/Intro.jsx';
+import SkyDial from './components/SkyDial.jsx';
 
 export default function App() {
   const active = useActiveSection();
@@ -39,13 +40,14 @@ export default function App() {
       <main>
         <Hero onOpenProject={setOpenId} />
         <WorkSection onOpenProject={setOpenId} />
-        <ReferenceCheck selected={checks} onToggle={toggleCheck} onClear={() => setChecks([])} onOpenProject={setOpenId} />
         <Skills />
         <TrackRecord />
         <About />
+        <ReferenceCheck selected={checks} onToggle={toggleCheck} onClear={() => setChecks([])} onOpenProject={setOpenId} />
         <Contact checks={checks} />
       </main>
       <Footer />
+      <SkyDial />
       <CursorDot />
 
       <AnimatePresence>
