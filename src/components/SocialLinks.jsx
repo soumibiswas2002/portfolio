@@ -1,7 +1,7 @@
 import { Github, Linkedin, Mail } from 'lucide-react';
 import { profile } from '../data/profile.js';
 
-/** Icon links to email / LinkedIn / GitHub. Missing entries are skipped. */
+/** Email / LinkedIn / GitHub entries. Missing ones are skipped. */
 export function getSocials() {
   return [
     profile.email && { label: 'Email', href: `mailto:${profile.email}`, Icon: Mail, text: profile.email },
@@ -10,16 +10,23 @@ export function getSocials() {
   ].filter(Boolean);
 }
 
-export default function SocialLinks({ className = '' }) {
+export const externalProps = (href) => (href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {});
+
+const TONES = {
+  light: 'border-ink/15 text-ink-soft hover:border-ink/40 hover:text-ink',
+  dark: 'border-white/15 text-cream/75 hover:border-white/40 hover:bg-white/5 hover:text-cream',
+};
+
+export default function SocialLinks({ tone = 'light', className = '' }) {
   return (
     <ul className={`flex items-center gap-2 ${className}`}>
       {getSocials().map(({ label, href, Icon }) => (
         <li key={label}>
           <a
             href={href}
-            {...(href.startsWith('http') && { target: '_blank', rel: 'noreferrer' })}
+            {...externalProps(href)}
             aria-label={label}
-            className="grid h-10 w-10 place-items-center rounded-full border border-ink/15 text-ink-soft transition hover:border-burnt hover:text-burnt"
+            className={`grid h-10 w-10 place-items-center rounded-full border transition ${TONES[tone]}`}
           >
             <Icon size={17} strokeWidth={1.75} aria-hidden="true" />
           </a>

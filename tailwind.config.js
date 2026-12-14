@@ -1,42 +1,33 @@
+import { palette } from './src/lib/palette.js';
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
-      colors: {
-        ivory: '#F6F1E7',
-        paper: '#FBF8F2',
-        ink: {
-          DEFAULT: '#1D2433',
-          soft: '#4A5163',
-          muted: '#7A7F8C',
-        },
-        line: '#E3DACA',
-        burnt: {
-          DEFAULT: '#C4531F',
-          dark: '#A3421A',
-          tint: '#F4E2D6',
-        },
-        sage: {
-          DEFAULT: '#7F9A7A',
-          tint: '#E4EBDF',
-        },
-        peri: {
-          DEFAULT: '#8E99D6',
-          tint: '#E5E8F6',
-        },
-      },
+      colors: palette,
       fontFamily: {
-        display: ['Fraunces', 'Georgia', 'serif'],
-        sans: ['Manrope', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        display: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Instrument Sans"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        hand: ['Caveat', '"Segoe Print"', 'cursive'],
       },
       maxWidth: {
-        page: '78rem',
+        page: '80rem',
       },
       boxShadow: {
-        card: '0 1px 0 rgba(29,36,51,0.04), 0 12px 32px -18px rgba(29,36,51,0.22)',
-        lift: '0 1px 0 rgba(29,36,51,0.05), 0 24px 48px -24px rgba(29,36,51,0.3)',
+        card: '0 1px 2px rgba(13,16,32,0.04), 0 12px 32px -18px rgba(13,16,32,0.22)',
+        lift: '0 2px 4px rgba(13,16,32,0.04), 0 32px 64px -30px rgba(13,16,32,0.38)',
+      },
+      keyframes: {
+        drift: {
+          '0%, 100%': { transform: 'translate3d(0, 0, 0)' },
+          '50%': { transform: 'translate3d(2rem, -1.5rem, 0)' },
+        },
+      },
+      animation: {
+        drift: 'drift 18s ease-in-out infinite',
       },
     },
   },

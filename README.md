@@ -24,10 +24,11 @@ npm run preview    # serves dist/ locally
 
 | What | File |
 | --- | --- |
-| Name, role, years of experience, headline, intro, email, LinkedIn, GitHub, about text, contact copy | `src/data/profile.js` |
-| Projects: text, features, architecture, contribution, stack, screenshots, live/repo/app-store links | `src/data/projects.js` |
+| Name, role, years of experience, headline, intro, email, LinkedIn, GitHub, about text, hobbies, contact copy | `src/data/profile.js` |
+| Projects: text, "trusted with" + stakes, features, architecture, contribution, stack, screenshots, links | `src/data/projects.js` |
+| Reference-check questions & answers, "How I work" principles, testimonials, references note | `src/data/trust.js` |
 | Skill groups | `src/data/skills.js` |
-| Work history | `src/data/experience.js` |
+| Work history (the `from` / `to` dates drive the live tenure bar) | `src/data/experience.js` |
 | Résumé PDF | `public/resume.pdf` (currently a placeholder) |
 | Project screenshots | `src/assets/projects/` (import them in `projects.js`) |
 | Colours and fonts | `tailwind.config.js`, plus the Google Fonts link in `index.html` |
@@ -39,5 +40,8 @@ Search the project for `TODO` to find every placeholder.
 - **Links:** any project link left as `null` is not rendered, so no button ever leads nowhere. Set `profile.links.resume` to `null` to hide every résumé button.
 - **Screenshots:** each project has an illustrated preview built in code. Set `image` on a project to use a real screenshot instead.
 - **Skills:** a skill shows small project numbers when its name exactly matches an entry in a project's `stack`.
+- **Key ring (hero):** one key per project, coloured by the project's `accent`. Clicking a key opens its case study.
+- **Reference check:** answers and proofs come from `trust.js`. Only write what's true, because visitors can copy it into their hiring notes.
+- **Testimonials:** the section stays hidden until you add a real quote to `testimonials`.
 - **Contact form:** it only opens the visitor's email app with the message filled in. Nothing is sent from the site.
 - **Motion:** animations are reduced automatically when the visitor's OS has "reduce motion" turned on.

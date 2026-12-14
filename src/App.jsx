@@ -1,30 +1,65 @@
-import { MotionConfig } from 'framer-motion';
+import { useState } from 'react';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { projects } from './data/projects.js';
+import { useActiveSection } from './lib/sections.js';
 import Navbar from './components/Navbar.jsx';
+import ThreadRail from './components/ThreadRail.jsx';
 import Hero from './components/Hero.jsx';
-import ProjectGallery from './components/ProjectGallery.jsx';
+import WorkSection from './components/WorkSection.jsx';
+import ReferenceCheck from './components/ReferenceCheck.jsx';
 import Skills from './components/Skills.jsx';
-import Experience from './components/Experience.jsx';
+import TrackRecord from './components/TrackRecord.jsx';
 import About from './components/About.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
+import ProjectCaseStudy from './components/ProjectCaseStudy.jsx';
+import CursorDot from './components/CursorDot.jsx';
+import Intro from './components/Intro.jsx';
 
 export default function App() {
+  const active = useActiveSection();
+  // Case study can be opened from the hero deck, the work cards or the reference check.
+  const [openId, setOpenId] = useState(null);
+  // Reference-check picks are shared with the contact form.
+  const [checks, setChecks] = useState([]);
+
+  const openIndex = projects.findIndex((p) => p.id === openId);
+  const step = (delta) => setOpenId(projects[(openIndex + delta + projects.length) % projects.length].id);
+  const toggleCheck = (id) => setChecks((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
+
   return (
     // reducedMotion="user": transform animations are skipped when the OS asks for reduced motion.
     <MotionConfig reducedMotion="user">
-      <a href="#work" className="sr-only z-50 rounded-full bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+      <Intro>
+      <a href="#work" className="sr-only z-50 rounded-full bg-brass px-4 py-2 text-night-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         Skip to work
       </a>
-      <Navbar />
+      <Navbar active={active} />
+      <ThreadRail active={active} />
       <main>
-        <Hero />
-        <ProjectGallery />
+        <Hero onOpenProject={setOpenId} />
+        <WorkSection onOpenProject={setOpenId} />
+        <ReferenceCheck selected={checks} onToggle={toggleCheck} onClear={() => setChecks([])} onOpenProject={setOpenId} />
         <Skills />
-        <Experience />
+        <TrackRecord />
         <About />
-        <Contact />
+        <Contact checks={checks} />
       </main>
       <Footer />
+      <CursorDot />
+
+      <AnimatePresence>
+        {openIndex !== -1 && (
+          <ProjectCaseStudy
+            key="case-study"
+            project={projects[openIndex]}
+            onClose={() => setOpenId(null)}
+            onPrev={() => step(-1)}
+            onNext={() => step(1)}
+          />
+        )}
+      </AnimatePresence>
+      </Intro>
     </MotionConfig>
   );
 }
